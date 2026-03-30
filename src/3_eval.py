@@ -205,34 +205,32 @@ def create_figures(results, y_actual, X_test):
 
     # ============== Figure 1: System Architecture ==============
     print("\nGenerating Figure 1: System architecture diagram...")
-    fig1, ax1 = plt.subplots(figsize=(12, 6))
+    fig1, ax1 = plt.subplots(figsize=(14, 7))
 
-    # Architecture diagram as text blocks
-    arch_text = """
-    ┌─────────────────────────────────────────────────────────────────────────────┐
-    │                        QLSTM ARCHITECTURE                                   │
-    ├─────────────────────────────────────────────────────────────────────────────┤
-    │                                                                             │
-    │   Input (6×12)    LSTM(50)     Dense(4,tanh)     VQC(4q,16p)    Dense(1)   │
-    │   ┌─────────┐    ┌─────────┐    ┌─────────┐    ┌─────────────┐   ┌─────┐   │
-    │   │ Sliding │ →  │ Temporal│ →  │  Pre-   │ →  │  4-Layer    │ → │ Out │   │
-    │   │ Window  │    │ Pattern │    │ Quantum │    │  Quantum    │   │     │   │
-    │   │ 6 steps │    │ Extract │    │ Encoder │    │  Circuit    │   │ CO  │   │
-    │   └─────────┘    └─────────┘    └────┬────┘    └──────┬──────┘   └──┬──┘   │
-    │                                      │                │             │       │
-    │                                      └────────────────┼─────────────┘       │
-    │                                       Skip Connection │                     │
-    │                                      (Classical feat + Quantum out = 8-dim) │
-    └─────────────────────────────────────────────────────────────────────────────┘
-    """
+    # Architecture diagram as text blocks (removed leading spaces for proper centering)
+    arch_text = """┌─────────────────────────────────────────────────────────────────────────────┐
+│                        QLSTM ARCHITECTURE                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   Input (6×12)    LSTM(50)     Dense(4,tanh)     VQC(4q,16p)    Dense(1)    │
+│   ┌─────────┐    ┌─────────┐    ┌─────────┐    ┌─────────────┐   ┌─────┐    │
+│   │ Sliding │ →  │ Temporal│ →  │  Pre-   │ →  │  4-Layer    │ → │ Out │    │
+│   │ Window  │    │ Pattern │    │ Quantum │    │  Quantum    │   │     │    │
+│   │ 6 steps │    │ Extract │    │ Encoder │    │  Circuit    │   │ CO  │    │
+│   └─────────┘    └─────────┘    └────┬────┘    └──────┬──────┘   └──┬──┘    │ 
+│                                      │                │             │       │
+│                                      └────────────────┼─────────────┘       │
+│                                       Skip Connection │                     │
+│                                      (Classical feat + Quantum out = 8-dim) │
+└─────────────────────────────────────────────────────────────────────────────┘"""
 
     ax1.text(0.5, 0.5, arch_text, transform=ax1.transAxes,
-             fontsize=9, verticalalignment='center', horizontalalignment='center',
+             fontsize=9.5, verticalalignment='center', horizontalalignment='center',
              fontfamily='monospace',
-             bbox=dict(boxstyle='round', facecolor='#f8f9fa', edgecolor='#2c3e50', linewidth=2))
+             bbox=dict(boxstyle='round', facecolor='#f8f9fa', edgecolor='#2c3e50', linewidth=2.5, pad=1.5))
     ax1.axis('off')
     ax1.set_title('Figure 1: QLSTM Hybrid Classical-Quantum Architecture',
-                  fontsize=13, fontweight='bold', pad=20)
+                  fontsize=14, fontweight='bold', pad=25)
 
     fig1.tight_layout()
     fig1.savefig(os.path.join(FIGS_PATH, 'fig1_architecture.png'), dpi=300, bbox_inches='tight',
@@ -336,28 +334,34 @@ def create_figures(results, y_actual, X_test):
     plt.close(fig4)
     print(f"  Saved: fig4_forecast.png")
 
-    # ============== Figure 5: R² Bar Chart ==============
+    # ============== Figure 5: R² Line Plot ==============
     print("Generating Figure 5: R² comparison...")
     fig5, ax5 = plt.subplots(figsize=(8, 5))
 
     models = ['RandomForest', 'LSTM', 'QLSTM']
     r2_scores = [results[m]['R2'] for m in models]
     colors = ['#3498db', '#2ecc71', '#8e44ad']
-
-    bars = ax5.bar(models, r2_scores, color=colors, edgecolor='black', linewidth=1.2)
-
-    for bar, r2 in zip(bars, r2_scores):
-        ax5.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.005,
-                f'{r2:.4f}', ha='center', va='bottom', fontsize=11, fontweight='bold')
+    markers = ['o', 's', 'D']
+    
+    # Plot as line plot with markers
+    x_pos = np.arange(len(models))
+    for i, (model, r2, color, marker) in enumerate(zip(models, r2_scores, colors, markers)):
+        ax5.plot(x_pos[i], r2, marker=marker, markersize=14, color=color, 
+                linestyle='', markeredgewidth=2, markeredgecolor='black', label=model)
+        ax5.text(x_pos[i], r2 + 0.01, f'{r2:.4f}', ha='center', va='bottom', 
+                fontsize=11, fontweight='bold')
+    
+    # Connect with line
+    ax5.plot(x_pos, r2_scores, linestyle='--', color='gray', alpha=0.5, linewidth=1.5, zorder=0)
 
     ax5.set_ylabel('R² Score (Coefficient of Determination)', fontsize=12)
     ax5.set_xlabel('Model', fontsize=12)
     ax5.set_title('Figure 5: Model Performance Comparison (Higher is Better)', fontsize=13, fontweight='bold')
-    ax5.set_ylim(0, 1.0)  # R² range is 0 to 1
-
-    # Highlight QLSTM bar (best R²)
-    bars[2].set_edgecolor('#5b2c6f')
-    bars[2].set_linewidth(3)
+    ax5.set_ylim(0.75, 0.82)  # Focus on the relevant range
+    ax5.set_xticks(x_pos)
+    ax5.set_xticklabels(models)
+    ax5.legend(loc='lower right', fontsize=10)
+    ax5.grid(True, alpha=0.3, axis='y')
 
     fig5.tight_layout()
     fig5.savefig(os.path.join(FIGS_PATH, 'fig5_comparison.png'), dpi=300, bbox_inches='tight')

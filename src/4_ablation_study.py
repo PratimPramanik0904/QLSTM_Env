@@ -567,7 +567,7 @@ def run_ablation_study(fast_mode=True):
 
 
 def create_ablation_figure(results, history_1phase, history_2phase):
-    """Create Figure 7: Ablation study visualization."""
+    """Create Figure 7: Ablation study visualization (Training Convergence only)."""
 
     print("\nGenerating Figure 7: Ablation study...")
 
@@ -575,16 +575,14 @@ def create_ablation_figure(results, history_1phase, history_2phase):
     plt.rcParams['font.family'] = 'serif'
     plt.rcParams['font.size'] = 11
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig, ax1 = plt.subplots(figsize=(10, 6))
 
-    # ===== Panel A: Training Convergence =====
-    ax1 = axes[0]
-
+    # ===== Training Convergence =====
     # One-phase validation loss
     val_loss_1phase = history_1phase['val_loss']
     epochs_1phase = np.arange(1, len(val_loss_1phase) + 1)
     ax1.plot(epochs_1phase, val_loss_1phase, 'r-', label='One-Phase (E2E)',
-             linewidth=2, marker='o', markersize=3)
+             linewidth=2.5, marker='o', markersize=4)
 
     # Two-phase: combine phase1 and phase2
     phase1_val = history_2phase['phase1_val_loss']
@@ -594,70 +592,21 @@ def create_ablation_figure(results, history_1phase, history_2phase):
     epochs_phase2 = np.arange(len(phase1_val) + 1, total_epochs_2phase + 1)
 
     ax1.plot(epochs_phase1, phase1_val, 'b-', label='Two-Phase: Classical',
-             linewidth=2, marker='s', markersize=3)
+             linewidth=2.5, marker='s', markersize=4)
     ax1.plot(epochs_phase2, phase2_val, 'g-', label='Two-Phase: Quantum',
-             linewidth=2, marker='^', markersize=3)
+             linewidth=2.5, marker='^', markersize=4)
 
     # Phase boundary
     ax1.axvline(x=len(phase1_val), color='gray', linestyle='--', alpha=0.7,
-                label='Phase boundary')
+                linewidth=2, label='Phase boundary')
 
-    ax1.set_xlabel('Epoch', fontsize=12)
-    ax1.set_ylabel('Validation Loss (MSE)', fontsize=12)
-    ax1.set_title('(a) Training Convergence', fontsize=12, fontweight='bold')
-    ax1.legend(loc='upper right', fontsize=9)
+    ax1.set_xlabel('Epoch', fontsize=13)
+    ax1.set_ylabel('Validation Loss (MSE)', fontsize=13)
+    ax1.set_title('Figure 7: Ablation Study - One-Phase vs Two-Phase Training',
+                  fontsize=14, fontweight='bold', pad=15)
+    ax1.legend(loc='upper right', fontsize=11, framealpha=0.95)
     ax1.grid(True, alpha=0.3)
     ax1.set_yscale('log')
-
-    # ===== Panel B: R2 Comparison Bar Chart =====
-    ax2 = axes[1]
-
-    methods = ['One-Phase\n(End-to-End)', 'Two-Phase\n(Ours)']
-    r2_values = [results['one_phase']['R2'], results['two_phase']['R2']]
-    colors = ['#e74c3c', '#27ae60']
-
-    bars = ax2.bar(methods, r2_values, color=colors, edgecolor='black', linewidth=1.5)
-
-    for bar, r2 in zip(bars, r2_values):
-        ax2.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.005,
-                f'{r2:.4f}', ha='center', va='bottom', fontsize=11, fontweight='bold')
-
-    ax2.set_ylabel('R2 Score', fontsize=12)
-    ax2.set_title('(b) Model Performance (R2)', fontsize=12, fontweight='bold')
-    ax2.set_ylim(0, 1.0)
-
-    # Highlight winner
-    winner_idx = 0 if r2_values[0] > r2_values[1] else 1
-    bars[winner_idx].set_edgecolor('#1a5276')
-    bars[winner_idx].set_linewidth(3)
-
-    # ===== Panel C: MAE/RMSE Comparison =====
-    ax3 = axes[2]
-
-    x = np.arange(2)
-    width = 0.35
-
-    mae_values = [results['one_phase']['MAE'], results['two_phase']['MAE']]
-    rmse_values = [results['one_phase']['RMSE'], results['two_phase']['RMSE']]
-
-    bars1 = ax3.bar(x - width/2, mae_values, width, label='MAE', color='#3498db', edgecolor='black')
-    bars2 = ax3.bar(x + width/2, rmse_values, width, label='RMSE', color='#9b59b6', edgecolor='black')
-
-    ax3.set_ylabel('Error', fontsize=12)
-    ax3.set_title('(c) Error Metrics (Lower is Better)', fontsize=12, fontweight='bold')
-    ax3.set_xticks(x)
-    ax3.set_xticklabels(['One-Phase', 'Two-Phase'])
-    ax3.legend()
-
-    # Add value labels
-    for bars in [bars1, bars2]:
-        for bar in bars:
-            height = bar.get_height()
-            ax3.text(bar.get_x() + bar.get_width()/2, height + 0.002,
-                    f'{height:.4f}', ha='center', va='bottom', fontsize=9)
-
-    fig.suptitle('Figure 7: Ablation Study - One-Phase vs Two-Phase Training',
-                 fontsize=14, fontweight='bold', y=1.02)
 
     fig.tight_layout()
     fig_path = os.path.join(FIGS_PATH, 'fig7_ablation.png')
