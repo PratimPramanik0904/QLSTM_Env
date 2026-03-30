@@ -1,0 +1,80 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{hochreiter1997long}
+\citation{schuld2019quantum}
+\citation{cerezo2021variational}
+\citation{mcclean2018barren}
+\citation{wen2019novel}
+\citation{li2020deep}
+\citation{biamonte2017quantum}
+\citation{farhi2018classification}
+\citation{schuld2020circuit}
+\citation{chen2022quantumlong}
+\citation{bausch2020recurrent}
+\citation{cerezo2021cost}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Deep Learning for Air Quality Prediction}{1}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Quantum Machine Learning}{1}{subsection.2.2}\protected@file@percent }
+\citation{perez2020data}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Hybrid Quantum-Classical Neural Networks}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Methodology}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Problem Formulation}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}QLSTM Architecture}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces QLSTM hybrid quantum-classical architecture with skip connections. Classical features bypass the quantum layer and are concatenated with quantum outputs.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{2}{QLSTM hybrid quantum-classical architecture with skip connections. Classical features bypass the quantum layer and are concatenated with quantum outputs}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Variational Quantum Circuit Design}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 4-layer variational quantum circuit with 16 trainable parameters. Data re-uploading encodes classical features in layers 1, 2, and 3.}}{2}{figure.2}\protected@file@percent }
+\newlabel{fig:circuit}{{2}{2}{4-layer variational quantum circuit with 16 trainable parameters. Data re-uploading encodes classical features in layers 1, 2, and 3}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Two-Phase Training Methodology}{2}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}1}Phase 1: Classical Pre-training}{2}{subsubsection.3.4.1}\protected@file@percent }
+\citation{mcclean2018barren}
+\citation{de2008field}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {III-D}2}Phase 2: Quantum Fine-tuning}{3}{subsubsection.3.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Two-phase training convergence. Left: Classical LSTM training (Phase 1). Right: Quantum fine-tuning (Phase 2).}}{3}{figure.3}\protected@file@percent }
+\newlabel{fig:training}{{3}{3}{Two-phase training convergence. Left: Classical LSTM training (Phase 1). Right: Quantum fine-tuning (Phase 2)}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Rationale for Two-Phase Training}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experiments}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Baseline Models}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Implementation Details}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Evaluation Metrics}{3}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results and Discussion}{3}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Model Comparison}{3}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Performance Comparison of Air Quality Prediction Models}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:results}{{I}{3}{Performance Comparison of Air Quality Prediction Models}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Error Analysis}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces 24-hour CO concentration forecast comparison showing QLSTM tracking actual values closely.}}{4}{figure.4}\protected@file@percent }
+\newlabel{fig:forecast}{{4}{4}{24-hour CO concentration forecast comparison showing QLSTM tracking actual values closely}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces R$^2$ score comparison across models. QLSTM achieves the highest coefficient of determination.}}{4}{figure.5}\protected@file@percent }
+\newlabel{fig:comparison}{{5}{4}{R$^2$ score comparison across models. QLSTM achieves the highest coefficient of determination}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Ablation Study: Training Methodology}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Ablation Study: One-Phase vs Two-Phase Training}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:ablation}{{II}{4}{Ablation Study: One-Phase vs Two-Phase Training}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Prediction error distributions. QLSTM shows comparable spread to classical methods with slightly reduced bias.}}{4}{figure.6}\protected@file@percent }
+\newlabel{fig:errors}{{6}{4}{Prediction error distributions. QLSTM shows comparable spread to classical methods with slightly reduced bias}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Ablation study results. Two-phase training consistently outperforms one-phase training across all metrics.}}{4}{figure.7}\protected@file@percent }
+\newlabel{fig:ablation}{{7}{4}{Ablation study results. Two-phase training consistently outperforms one-phase training across all metrics}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Discussion}{4}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-D}1}Why Two-Phase Training Works}{4}{subsubsection.5.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-D}2}Scalability Considerations}{4}{subsubsection.5.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {V-D}3}Limitations}{4}{subsubsection.5.4.3}\protected@file@percent }
+\bibcite{hochreiter1997long}{1}
+\bibcite{schuld2019quantum}{2}
+\bibcite{cerezo2021variational}{3}
+\bibcite{mcclean2018barren}{4}
+\bibcite{wen2019novel}{5}
+\bibcite{li2020deep}{6}
+\bibcite{biamonte2017quantum}{7}
+\bibcite{farhi2018classification}{8}
+\bibcite{schuld2020circuit}{9}
+\bibcite{chen2022quantumlong}{10}
+\bibcite{bausch2020recurrent}{11}
+\bibcite{cerezo2021cost}{12}
+\bibcite{perez2020data}{13}
+\bibcite{de2008field}{14}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{section*.2}\protected@file@percent }
+\gdef \@abspage@last{5}
